@@ -1,0 +1,252 @@
+:root {
+  --bg: #f4efe6;
+  --panel: #fffaf2;
+  --line: #b8a88a;
+  --cell-empty: #f8f2e6;
+  --cell-fill: #366f9c;
+  --text: #2c2a28;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans KR", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #fff9ef 0%, var(--bg) 55%, #e2d6c4 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.game-layout {
+  width: min(900px, 100%);
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+}
+
+.score-panel {
+  width: 100%;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.score-panel h1 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.score-panel p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.board {
+  width: min(80vw, 560px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 4px;
+  padding: 10px;
+  background: #e9dcc8;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(41, 34, 24, 0.12);
+}
+
+.cell {
+  background: var(--cell-empty);
+  border: 1px solid #d7c9b2;
+  border-radius: 6px;
+}
+
+.cell.filled {
+  background: var(--cell-fill);
+  border-color: #2c587b;
+}
+
+.cell.shadow {
+  background: rgba(54, 111, 156, 0.35);
+  border-color: #366f9c;
+}
+
+.cell.line-clear {
+  animation: lineClearFade 0.22s ease-out forwards;
+}
+
+@keyframes lineClearFade {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(0.78);
+    opacity: 0.15;
+  }
+}
+
+.tray {
+  width: min(80vw, 560px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tray-slot {
+  min-height: 92px;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  background: rgba(255, 250, 242, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tray-slot:hover {
+  border-color: #8b7b60;
+}
+
+.tray-slot.active {
+  border-style: solid;
+  border-color: #2c587b;
+  box-shadow: 0 8px 18px rgba(44, 88, 123, 0.22);
+  transform: translateY(-2px);
+}
+
+.tray-slot.rotated {
+  border-style: solid;
+  border-color: #b85a3f;
+  background: rgba(255, 236, 226, 0.95);
+}
+
+.tray-slot.rotated .mini-cell.filled {
+  background: #a74a30;
+  border-color: #8f3e28;
+}
+
+.mini-block {
+  width: min(70px, 100%);
+  display: grid;
+  gap: 3px;
+}
+
+.mini-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  border: 1px solid #d7c9b2;
+}
+
+.mini-cell.filled {
+  background: var(--cell-fill);
+  border-color: #2c587b;
+}
+
+.mini-cell.empty {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.drag-preview {
+  position: fixed;
+  width: min(86px, 24vw);
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.9;
+}
+
+.drag-preview-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  border: 1px solid #9ab6cb;
+}
+
+.drag-preview-cell.filled {
+  background: rgba(54, 111, 156, 0.85);
+  border-color: #2c587b;
+}
+
+.drag-preview-cell.empty {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: transparent;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(21, 18, 14, 0.58);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 60;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(86vw, 360px);
+  background: #fffaf2;
+  border: 2px solid #b8a88a;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h2 {
+  margin: 0 0 8px;
+}
+
+.modal-card p {
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+
+.modal-card button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  color: #fff;
+  background: #2c587b;
+  cursor: pointer;
+}
+
+.modal-card button:hover {
+  background: #234663;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+
+  .game-layout {
+    gap: 14px;
+  }
+
+  .tray {
+    gap: 8px;
+  }
+
+  .tray-slot {
+    min-height: 80px;
+    padding: 6px;
+  }
+}
